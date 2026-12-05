@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Rydex",
+        "description": "Enter the address of your Rydex server and an API token created in Rydex.",
+        "data": {
+          "url": "URL",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "url": "Address of your Rydex server, e.g. https://rydex.example.com",
+          "api_token": "API token created in Rydex (starts with rydex_)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Rydex",
+        "description": "The API token for {url} is no longer valid. Enter a new API token.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the Rydex server. Check the URL and your network.",
+      "invalid_auth": "The API token is invalid or has been revoked.",
+      "unsupported_api_version": "This Rydex server uses an API version this integration does not support. Please update the integration.",
+      "invalid_url": "The URL must start with http:// or https://.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Rydex server and API token are already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "odometer": {
+        "name": "Odometer reading"
+      }
+    }
+  },
+  "issues": {
+    "unsupported_api_version": {
+      "title": "Rydex integration needs an update",
+      "description": "The Rydex server reports API version {api_version}, but this integration only supports version {supported}. Update the Rydex integration (for example via HACS) and restart Home Assistant."
+    }
+  }
+}
