@@ -1,7 +1,12 @@
 {
   "domain": "rydex",
   "name": "Rydex",
-  "codeowners": ["@L-Diessner"],
+  "categories": [
+    "vehicles_transport.cars_evs"
+  ],
+  "codeowners": [
+    "@L-Diessner"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/L-Diessner/ha-rydex",
   "integration_type": "hub",
