@@ -9,7 +9,7 @@
           "api_token": "API token"
         },
         "data_description": {
-          "url": "Address of your Rydex server, e.g. https://rydex.example.com",
+          "url": "Address of your Rydex server, as you open it in the browser",
           "api_token": "API token created in Rydex (starts with rydex_)"
         }
       },
