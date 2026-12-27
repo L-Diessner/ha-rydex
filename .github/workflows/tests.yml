@@ -16,5 +16,10 @@ jobs:
           python-version: "3.14"
       - name: Install test requirements
         run: pip install -r requirements_test.txt
+      # Newer releases of HA's dependencies can break its test plugin.
+      - name: Use the dependency versions Home Assistant ships with
+        run: |
+          constraints=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
+          pip install -r requirements_test.txt -c "$constraints"
       - name: Run tests
         run: pytest
