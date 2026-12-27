@@ -30,9 +30,9 @@ MAZDA = {
 VESPA = {
     "id": "3f2c0000-0000-0000-0000-000000000002",
     "name": "Vespa",
-    "kind": "MOTORCYCLE",
+    "kind": "MOTORBIKE",
     "currentOdometer": 1200,
-    "photoVersion": 3,
+    "photoVersion": "3",
 }
 
 

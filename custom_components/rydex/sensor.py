@@ -2,20 +2,21 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
     SensorStateClass,
 )
 from homeassistant.const import UnitOfLength
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .api import RydexVehicle
-from .const import DOMAIN
 from .coordinator import RydexConfigEntry, RydexCoordinator
+from .entity import RydexVehicleEntity, async_add_vehicle_entities
+from .figure_sensors import figure_sensors
+from .reminder_sensors import RydexDueListSensor, reminder_sensors
 
 PARALLEL_UPDATES = 0
 
@@ -25,30 +26,21 @@ async def async_setup_entry(
     entry: RydexConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up odometer sensors, adding new vehicles as they appear."""
+    """Set up the due list sensor and each vehicle's sensors."""
     coordinator = entry.runtime_data
-    known: set[str] = set()
 
-    @callback
-    def _add_new_vehicles() -> None:
-        current = set(coordinator.data.vehicles)
-        known.intersection_update(current)
-        new_ids = current - known
-        if not new_ids:
-            return
-        known.update(new_ids)
-        async_add_entities(
-            RydexOdometerSensor(coordinator, entry, vehicle_id) for vehicle_id in new_ids
-        )
+    def _create(vehicle_id: str) -> Iterable[SensorEntity]:
+        yield RydexOdometerSensor(coordinator, entry, vehicle_id)
+        yield from figure_sensors(coordinator, entry, vehicle_id)
+        yield from reminder_sensors(coordinator, entry, vehicle_id)
 
-    _add_new_vehicles()
-    entry.async_on_unload(coordinator.async_add_listener(_add_new_vehicles))
+    async_add_entities([RydexDueListSensor(coordinator, entry)])
+    async_add_vehicle_entities(entry, async_add_entities, _create)
 
 
-class RydexOdometerSensor(CoordinatorEntity[RydexCoordinator], SensorEntity):
+class RydexOdometerSensor(RydexVehicleEntity, SensorEntity):
     """Odometer reading of a vehicle."""
 
-    _attr_has_entity_name = True
     _attr_translation_key = "odometer"
     _attr_device_class = SensorDeviceClass.DISTANCE
     _attr_state_class = SensorStateClass.TOTAL_INCREASING
@@ -57,26 +49,8 @@ class RydexOdometerSensor(CoordinatorEntity[RydexCoordinator], SensorEntity):
     def __init__(
         self, coordinator: RydexCoordinator, entry: RydexConfigEntry, vehicle_id: str
     ) -> None:
-        super().__init__(coordinator)
-        self._vehicle_id = vehicle_id
-        vehicle = coordinator.data.vehicles[vehicle_id]
-        self._attr_unique_id = f"{entry.entry_id}_{vehicle_id}_odometer"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{entry.entry_id}_{vehicle_id}")},
-            name=vehicle.name,
-            manufacturer="Rydex",
-            model=vehicle.kind,
-        )
-
-    @property
-    def _vehicle(self) -> RydexVehicle | None:
-        return self.coordinator.data.vehicles.get(self._vehicle_id)
-
-    @property
-    def available(self) -> bool:
-        return super().available and self._vehicle is not None
+        super().__init__(coordinator, entry, vehicle_id, "odometer")
 
     @property
     def native_value(self) -> int | None:
-        vehicle = self._vehicle
-        return vehicle.current_odometer if vehicle else None
+        return self.vehicle.current_odometer if self.vehicle else None

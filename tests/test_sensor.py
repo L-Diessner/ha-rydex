@@ -16,7 +16,7 @@ from homeassistant.const import (
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
@@ -36,7 +36,21 @@ async def _poll(hass: HomeAssistant) -> None:
 
 
 def _entities(hass: HomeAssistant, entry: MockConfigEntry) -> list[er.RegistryEntry]:
-    return er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
+    return [
+        entity
+        for entity in er.async_entries_for_config_entry(
+            er.async_get(hass), entry.entry_id
+        )
+        if entity.unique_id.endswith("_odometer")
+    ]
+
+
+def _odometer_states(hass: HomeAssistant) -> list[State]:
+    return [
+        state
+        for state in hass.states.async_all("sensor")
+        if state.attributes.get(ATTR_DEVICE_CLASS) == SensorDeviceClass.DISTANCE
+    ]
 
 
 async def test_odometer_sensor(
@@ -133,7 +147,7 @@ async def test_removed_vehicle_disappears_and_can_return(
     assert [e.unique_id for e in entities] == [
         f"{mock_config_entry.entry_id}_{MAZDA['id']}_odometer"
     ]
-    assert len(hass.states.async_all("sensor")) == 1
+    assert len(_odometer_states(hass)) == 1
     assert (
         dr.async_get(hass).async_get_device_by_identifier(
             (DOMAIN, f"{mock_config_entry.entry_id}_{VESPA['id']}"),
@@ -167,4 +181,4 @@ async def test_two_entries_two_entities_same_vehicle(
 
     assert len(_entities(hass, mock_config_entry)) == 1
     assert len(_entities(hass, second)) == 1
-    assert len(hass.states.async_all("sensor")) == 2
+    assert len(_odometer_states(hass)) == 2

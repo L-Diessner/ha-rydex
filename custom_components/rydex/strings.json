@@ -37,6 +37,48 @@
     "sensor": {
       "odometer": {
         "name": "Odometer reading"
+      },
+      "running_cost_this_year": {
+        "name": "Running cost this year"
+      },
+      "cost_per_km_this_year": {
+        "name": "Cost per km this year"
+      },
+      "consumption": {
+        "name": "Fuel consumption"
+      },
+      "total_cost_of_ownership": {
+        "name": "Total cost of ownership"
+      },
+      "overdue_reminders": {
+        "name": "Overdue reminders"
+      },
+      "due_soon_reminders": {
+        "name": "Reminders due soon"
+      },
+      "next_reminder": {
+        "name": "Next reminder",
+        "state": {
+          "inspection": "Inspection",
+          "oil": "Oil change",
+          "oil_filter": "Oil filter",
+          "air_filter": "Air filter",
+          "cabin_filter": "Cabin filter",
+          "fuel_filter": "Fuel filter",
+          "spark_plugs": "Spark plugs",
+          "brake_pads": "Brake pads",
+          "brake_discs": "Brake discs",
+          "brake_fluid": "Brake fluid",
+          "coolant": "Coolant",
+          "timing_belt": "Timing belt",
+          "gearbox_oil": "Gearbox oil",
+          "chain_kit": "Chain kit",
+          "fork_oil": "Fork oil",
+          "valve_clearance": "Valve clearance"
+        }
+      },
+      "due_list": {
+        "name": "Due list"
       }
     }
   },

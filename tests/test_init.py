@@ -128,7 +128,13 @@ async def test_issue_on_first_setup_with_unsupported_version(
 def _vehicle_devices(
     hass: HomeAssistant, entry: MockConfigEntry
 ) -> list[dr.DeviceEntry]:
-    return dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    return [
+        device
+        for device in dr.async_entries_for_config_entry(
+            dr.async_get(hass), entry.entry_id
+        )
+        if device.entry_type is None
+    ]
 
 
 async def test_vehicle_device_removed_when_vehicle_disappears(
@@ -193,5 +199,7 @@ async def test_two_entries_share_vehicle(
         _vehicle_devices(hass, mock_config_entry)[0].id
         != _vehicle_devices(hass, second)[0].id
     )
-    states = [s for s in hass.states.async_all("sensor")]
+    states = [
+        s for s in hass.states.async_all("sensor") if s.name == "Mazda3 Odometer reading"
+    ]
     assert len(states) == 2

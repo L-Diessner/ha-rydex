@@ -37,6 +37,48 @@
     "sensor": {
       "odometer": {
         "name": "Kilometerstand"
+      },
+      "running_cost_this_year": {
+        "name": "Laufende Kosten dieses Jahr"
+      },
+      "cost_per_km_this_year": {
+        "name": "Kosten pro km dieses Jahr"
+      },
+      "consumption": {
+        "name": "Verbrauch"
+      },
+      "total_cost_of_ownership": {
+        "name": "Gesamtkosten"
+      },
+      "overdue_reminders": {
+        "name": "Überfällige Erinnerungen"
+      },
+      "due_soon_reminders": {
+        "name": "Bald fällige Erinnerungen"
+      },
+      "next_reminder": {
+        "name": "Nächste Erinnerung",
+        "state": {
+          "inspection": "§57a-Überprüfung",
+          "oil": "Ölwechsel",
+          "oil_filter": "Ölfilter",
+          "air_filter": "Luftfilter",
+          "cabin_filter": "Innenraumfilter",
+          "fuel_filter": "Kraftstofffilter",
+          "spark_plugs": "Zündkerzen",
+          "brake_pads": "Bremsbeläge",
+          "brake_discs": "Bremsscheiben",
+          "brake_fluid": "Bremsflüssigkeit",
+          "coolant": "Kühlmittel",
+          "timing_belt": "Zahnriemen",
+          "gearbox_oil": "Getriebeöl",
+          "chain_kit": "Kettensatz",
+          "fork_oil": "Gabelöl",
+          "valve_clearance": "Ventilspiel"
+        }
+      },
+      "due_list": {
+        "name": "Fällig"
       }
     }
   },

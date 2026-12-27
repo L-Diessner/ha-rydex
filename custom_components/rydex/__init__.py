@@ -11,7 +11,7 @@ from .api import RydexApiClient
 from .const import DOMAIN
 from .coordinator import RydexConfigEntry, RydexCoordinator
 
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.IMAGE, Platform.SENSOR]
 
 
 def _vehicle_id(entry: RydexConfigEntry, device: dr.DeviceEntry) -> str | None:

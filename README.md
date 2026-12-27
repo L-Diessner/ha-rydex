@@ -1,6 +1,6 @@
 # Rydex for Home Assistant
 
-A Home Assistant custom integration for [Rydex](https://github.com/L-Diessner/ha-rydex). It exposes your Rydex vehicles in Home Assistant, one device per vehicle, with an odometer reading sensor.
+A Home Assistant custom integration for Rydex, a self-hosted vehicle logbook. It exposes your Rydex vehicles in Home Assistant, one device per vehicle, with its odometer, costs, reminders and photo.
 
 ## Installation
 
@@ -20,6 +20,11 @@ If the token is revoked later, Home Assistant asks you to re-authenticate the in
 ## Entities
 
 - Each Rydex vehicle becomes a device named after the vehicle.
-- Each device has an **Odometer reading** sensor in km.
+- Each device has these entities:
+  - **Odometer reading** in km
+  - **Running cost this year**, **Cost per km this year**, **Fuel consumption** and **Total cost of ownership**; unknown where Rydex has no figure
+  - **Overdue reminders** and **Reminders due soon** (counts), and **Next reminder** with its due date, odometer and what is left as attributes
+  - the vehicle's **photo** as an image entity; unavailable without a photo
+- One more device per connected Rydex user has the **Due list** sensor: the number of open reminders across all vehicles. Snoozed reminders are not counted.
 
 The data is refreshed every 15 minutes.
